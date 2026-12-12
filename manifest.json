@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ngblays - animated Pets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Un petit animal animé se balade en bas de vos pages.",
   "update_url": "https://ze-pharaon237.github.io/edge-catalogue/update.xml",
   "icons": {
