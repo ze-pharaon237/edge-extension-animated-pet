@@ -1,0 +1,26 @@
+#ngblays-pet {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 2147483647;
+  background-repeat: no-repeat;
+  cursor: grab;
+  user-select: none;
+}
+
+/* Curseur en croix quand un clic ferait sauter le pet (classe posée par content.js), sauf sur le pet */
+html.ngblays-aim,
+html.ngblays-aim *:not(#ngblays-pet) {
+  cursor: crosshair !important;
+}
+
+/* Zone de saut, visible seulement si activée dans la popup. Ne bloque aucun clic. */
+#ngblays-zone {
+  position: fixed;
+  z-index: 2147483646;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px dashed rgba(138, 123, 255, 0.75); /* violet, assorti à la popup */
+  border-radius: 12px;
+  background: rgba(138, 123, 255, 0.08);
+}

@@ -1,0 +1,7 @@
+# Clé de signature : ne jamais commiter
+*.pem
+
+# Artefacts de build
+*.crx
+*.zip
+dist/

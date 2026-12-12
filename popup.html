@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    /* Thème sombre bleu-violet */
+    :root {
+      --bg: #17152e; --bg2: #221c45; --field: #2a2552; --border: #463f86;
+      --text: #ece9ff; --muted: #a29cd6; --accent: #8a7bff; --accent2: #5b8cff;
+      color-scheme: dark;
+    }
+    body {
+      width: 250px; margin: 0; padding: 16px;
+      font: 14px system-ui, sans-serif; color: var(--text);
+      background: linear-gradient(160deg, var(--bg2), var(--bg));
+    }
+    h1 {
+      font-size: 15px; margin: 0 0 12px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    [hidden] { display: none !important; }
+    h2 {
+      font-size: 12px; margin: 16px 0 6px; padding-top: 12px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .05em; border-top: 1px solid var(--border);
+    }
+    select, input[type="number"], button {
+      font: inherit; color: var(--text); background: var(--field);
+      border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px;
+    }
+    select { flex: 1; }
+    select:focus, input:focus, button:focus { outline: 1px solid var(--accent); }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    input[type="color"] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; }
+    input[type="number"] { width: 70px; margin-left: auto; }
+    button {
+      cursor: pointer; border: none;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    button:hover { filter: brightness(1.1); }
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <h1>Ngblays - animated Pets</h1>
+  <label><input type="checkbox" id="enabled"> Afficher l'animal</label>
+  <label><input type="checkbox" id="platforms"> Éléments de la page solides (sols et murs)</label>
+  <label>Animal <select id="pet"></select></label>
+  <label>Taille <input type="number" id="petScale" min="20" max="500" step="10"> %</label>
+  <h2>Tester une animation</h2>
+  <label><select id="demo"></select> <button id="play">Jouer</button></label>
+  <div id="colors-section">
+    <h2>Couleurs</h2>
+    <div id="colors"></div>
+    <button id="reset" style="margin-top: 6px">Couleurs par défaut</button>
+  </div>
+  <h2>Saut et course vers la souris</h2>
+  <p class="hint">Touche + clic dans la zone autour de l'animal : il saute jusqu'au point cliqué. Touche + clic à côté, à la hauteur de la zone : il court jusque-là.</p>
+  <label>Touche
+    <select id="jumpKey">
+      <option value="AltLeft">Alt gauche</option>
+      <option value="AltRight">Alt droit (AltGr)</option>
+      <option value="Alt">Alt (gauche ou droit)</option>
+      <option value="ControlLeft">Ctrl gauche</option>
+      <option value="ControlRight">Ctrl droit</option>
+      <option value="Control">Ctrl (gauche ou droit)</option>
+      <option value="ShiftLeft">Maj gauche</option>
+      <option value="ShiftRight">Maj droite</option>
+      <option value="Shift">Maj (gauche ou droite)</option>
+      <option value="none">Aucune (clic seul)</option>
+    </select>
+  </label>
+  <label>Largeur de la zone <input type="number" id="zoneWidth" min="50" step="50"> px</label>
+  <label>Hauteur de la zone <input type="number" id="zoneHeight" min="50" step="50"> px</label>
+  <label>Vitesse de course <input type="number" id="runSpeed" min="20" step="10"> px/s</label>
+  <label><input type="checkbox" id="showZone"> Afficher la zone</label>
+  <p class="hint">Bloquer le clic pour la page (pas de lien suivi). À décocher avec « Aucune » pour pouvoir naviguer.</p>
+  <label><input type="checkbox" id="blockZoneClick"> Dans la zone (saut)</label>
+  <label><input type="checkbox" id="blockRunClick"> À côté de la zone (course)</label>
+  <script src="pets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
