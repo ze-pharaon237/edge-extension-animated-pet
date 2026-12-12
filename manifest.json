@@ -3,6 +3,7 @@
   "name": "Ngblays - animated Pets",
   "version": "1.0.0",
   "description": "Un petit animal animé se balade en bas de vos pages.",
+  "update_url": "https://ze-pharaon237.github.io/edge-catalogue/update.xml",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",

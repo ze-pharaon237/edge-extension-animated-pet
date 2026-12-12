@@ -1,0 +1,22 @@
+# Publie une release (CRX signé) quand la version de manifest.json change.
+# Pour publier : augmenter "version" dans manifest.json, commit, push sur main.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: ze-pharaon237/edge-catalogue/.github/workflows/release-extension.yml@main
+    with:
+      exclude: |
+        pets/*/src
+        README.md
+    secrets:
+      CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+      CATALOGUE_TOKEN: ${{ secrets.CATALOGUE_TOKEN }}
