@@ -1,5 +1,5 @@
 # Publie une release (CRX signé) quand la version de manifest.json change.
-# Pour publier : augmenter "version" dans manifest.json, commit, push sur main.
+# Pour publier : voir VERSIONING.md (version augmentée dans la PR, release au merge sur main).
 name: Release
 
 on:
@@ -17,6 +17,9 @@ jobs:
       exclude: |
         pets/*/src
         README.md
+        VERSIONING.md
+        logo-base.jpeg
+        logo.png
     secrets:
       CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
       CATALOGUE_TOKEN: ${{ secrets.CATALOGUE_TOKEN }}
